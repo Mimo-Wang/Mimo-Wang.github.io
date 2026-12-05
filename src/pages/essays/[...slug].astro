@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+
+import EntryLayout from '../../layouts/EntryLayout.astro';
+import type { EntryLink, EssayEntry } from '../../lib/content';
+import { getAdjacent, getEssays, toLink } from '../../lib/content';
+
+interface Props {
+  entry: EssayEntry;
+  prev?: EntryLink;
+  next?: EntryLink;
+}
+
+export async function getStaticPaths() {
+  const essays = await getEssays();
+
+  return essays.map((entry) => {
+    const neighbors = getAdjacent(essays, entry.id);
+
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prev: neighbors.prev ? toLink('essays', neighbors.prev) : undefined,
+        next: neighbors.next ? toLink('essays', neighbors.next) : undefined,
+      },
+    };
+  });
+}
+
+const { entry, prev, next } = Astro.props as Props;
+const { Content } = await render(entry);
+---
+
+<EntryLayout entry={entry} section="essays" prev={prev} next={next}>
+  <Content />
+</EntryLayout>
