@@ -5,11 +5,6 @@ const longDateFormatter = new Intl.DateTimeFormat('zh-CN', {
   timeZone: 'UTC',
 });
 
-const yearFormatter = new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
 export function formatDate(date: Date, style: 'long' | 'short' = 'long'): string {
   if (style === 'long') {
     return longDateFormatter.format(date);
@@ -18,10 +13,6 @@ export function formatDate(date: Date, style: 'long' | 'short' = 'long'): string
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
   const day = String(date.getUTCDate()).padStart(2, '0');
   return `${month}.${day}`;
-}
-
-export function formatYear(date: Date): string {
-  return yearFormatter.format(date);
 }
 
 export function isoDate(date: Date): string {

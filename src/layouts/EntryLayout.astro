@@ -64,7 +64,7 @@ const schema: Record<string, unknown> = {
   tags={entry.data.tags}
   schema={schema}
 >
-  <article class:list={['entry', isNote && 'entry--note', isPoem && 'entry--poem']}>
+  <article class:list={['entry', isPoem && 'entry--poem']}>
     <header class="entry-header">
       <p class="entry-kicker"><a href={`/${sectionMeta.path}/`}>{sectionMeta.label}</a></p>
       <h1 class="entry-heading">{entry.data.title}</h1>
