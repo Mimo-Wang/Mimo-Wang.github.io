@@ -1,0 +1,29 @@
+---
+import EntryList from '../components/EntryList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllSummaries, groupByYear } from '../lib/content';
+
+const entries = await getAllSummaries();
+const years = groupByYear(entries);
+---
+
+<BaseLayout title="归档" description="全部笔记、杂文与旧诗，按年份排列。">
+  <header class="page-header">
+    <h1>归档</h1>
+    <p>全部笔记、杂文与旧诗，按年份排列。</p>
+  </header>
+
+  {years.length === 0 ? (
+    <p class="empty">还没有内容。</p>
+  ) : (
+    years.map((group) => (
+      <section class="year-group" aria-labelledby={`year-${group.year}`}>
+        <div class="section-heading">
+          <h2 id={`year-${group.year}`}>{group.year}</h2>
+          <span>{group.entries.length} 篇</span>
+        </div>
+        <EntryList entries={group.entries} showSection />
+      </section>
+    ))
+  )}
+</BaseLayout>

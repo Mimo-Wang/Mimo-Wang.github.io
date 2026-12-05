@@ -1,0 +1,30 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotes, groupNotesBySubject } from '../../lib/content';
+import { site } from '../../site.config.mjs';
+
+const notes = await getNotes();
+const groups = groupNotesBySubject(notes);
+---
+
+<BaseLayout title={site.sections.notes.label} description={site.sections.notes.description}>
+  <header class="page-header">
+    <h1>{site.sections.notes.label}</h1>
+    <p>{site.sections.notes.description}</p>
+  </header>
+
+  {groups.length === 0 ? (
+    <p class="empty">还没有笔记。</p>
+  ) : (
+    groups.map((group) => (
+      <section class="note-group" aria-labelledby={`subject-${group.subject}`}>
+        <div class="section-heading">
+          <h2 id={`subject-${group.subject}`}>{group.label}</h2>
+          <span>{group.entries.length} 篇</span>
+        </div>
+        <EntryList entries={group.entries} />
+      </section>
+    ))
+  )}
+</BaseLayout>

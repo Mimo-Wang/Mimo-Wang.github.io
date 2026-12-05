@@ -1,0 +1,19 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEssays, toSummary } from '../../lib/content';
+import { site } from '../../site.config.mjs';
+
+const entries = (await getEssays()).map((entry) =>
+  toSummary({ section: 'essays', entry }),
+);
+---
+
+<BaseLayout title={site.sections.essays.label} description={site.sections.essays.description}>
+  <header class="page-header">
+    <h1>{site.sections.essays.label}</h1>
+    <p>{site.sections.essays.description}</p>
+  </header>
+
+  <EntryList entries={entries} emptyText="还没有杂文。" />
+</BaseLayout>
