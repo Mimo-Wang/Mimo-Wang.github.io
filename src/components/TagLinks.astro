@@ -1,0 +1,17 @@
+---
+import { tagAnchor } from '../lib/format';
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tag-links" aria-label="标签">
+    {tags.map((tag) => (
+      <li><a href={`/tags/#${encodeURIComponent(tagAnchor(tag))}`}>{tag}</a></li>
+    ))}
+  </ul>
+)}

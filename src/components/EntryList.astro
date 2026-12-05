@@ -1,0 +1,39 @@
+---
+import type { EntrySummary } from '../lib/content';
+import { sections } from '../site.config.mjs';
+import { formatDate, tagAnchor } from '../lib/format';
+
+interface Props {
+  entries: EntrySummary[];
+  showSection?: boolean;
+  emptyText?: string;
+}
+
+const { entries, showSection = false, emptyText = '还没有内容。' } = Astro.props;
+---
+
+{entries.length === 0 ? (
+  <p class="empty">{emptyText}</p>
+) : (
+  <ul class="entry-list">
+    {entries.map((entry) => (
+      <li class="entry-item">
+        <time class="entry-date" datetime={entry.date.toISOString().slice(0, 10)}>
+          {formatDate(entry.date, 'short')}
+        </time>
+        <div class="entry-body">
+          {showSection && <p class="entry-section">{sections[entry.section].label}</p>}
+          <h3 class="entry-title"><a href={entry.url}>{entry.title}</a></h3>
+          {entry.description && <p class="entry-description">{entry.description}</p>}
+          {entry.tags.length > 0 && (
+            <p class="entry-tags">
+              {entry.tags.map((tag) => (
+                <a href={`/tags/#${encodeURIComponent(tagAnchor(tag))}`}>{tag}</a>
+              ))}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
