@@ -1,0 +1,19 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPoems, toSummary } from '../../lib/content';
+import { site } from '../../site.config.mjs';
+
+const entries = (await getPoems()).map((entry) =>
+  toSummary({ section: 'poems', entry }),
+);
+---
+
+<BaseLayout title={site.sections.poems.label} description={site.sections.poems.description}>
+  <header class="page-header">
+    <h1>{site.sections.poems.label}</h1>
+    <p>{site.sections.poems.description}</p>
+  </header>
+
+  <EntryList entries={entries} emptyText="还没有诗。" />
+</BaseLayout>

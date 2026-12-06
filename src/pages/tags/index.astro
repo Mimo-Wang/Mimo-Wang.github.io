@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllSummaries, collectTags, sectionLabel } from '../../lib/content';
+import { tagAnchor } from '../../lib/format';
+
+const entries = await getAllSummaries();
+const tags = collectTags(entries);
+---
+
+<BaseLayout title="标签" description="按标签浏览全部内容。">
+  <header class="page-header">
+    <h1>标签</h1>
+    <p>按标签浏览全部内容。同一个标签下会混合笔记、杂文和诗。</p>
+  </header>
+
+  {tags.length === 0 ? (
+    <p class="empty">还没有标签。</p>
+  ) : (
+    tags.map((group) => (
+      <section class="tag-group" id={tagAnchor(group.tag)}>
+        <h2>
+          {group.tag}
+          <span class="tag-group__count">{group.entries.length} 篇</span>
+        </h2>
+        <ul>
+          {group.entries.map((entry) => (
+            <li>
+              <a href={entry.url}>{entry.title}</a>
+              <span class="tag-group__section">{sectionLabel(entry.section)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
+</BaseLayout>

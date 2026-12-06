@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config.mjs';
+---
+
+<BaseLayout title="关于" description="关于这个站点，以及它为什么长成这样。">
+  <header class="page-header">
+    <h1>关于</h1>
+    <p>一个放笔记、杂文和旧诗的地方。</p>
+  </header>
+
+  <div class="prose">
+    <p>我是 {site.author}。这个站点用来放三类内容：数理笔记、杂文，以及一些旧诗。</p>
+
+    <p>
+      笔记多半从一行公式或一个反直觉的结论开始，尽量把“为什么”写清楚；杂文没有固定题目；
+      旧诗则多是旧稿，保留当时的句子和停顿。页面刻意做得安静一些：正文在中间，日期和标签退到旁边。
+    </p>
+
+    <p>
+      站点用 <a href="https://astro.build" rel="noopener">Astro</a> 构建，主题是自写的，
+      没有客户端 JavaScript，也不加载统计脚本。内容源文件都在
+      <a href={site.github} rel="noopener">GitHub</a> 上，欢迎指出错误。
+    </p>
+
+    <p>
+      如果想订阅更新，可以使用 <a href="/rss.xml">RSS</a>。
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import EntryList from '../components/EntryList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllSummaries, getEssays, getNotes, getPoems } from '../lib/content';
+import { site } from '../site.config.mjs';
+
+const [notes, essays, poems, all] = await Promise.all([
+  getNotes(),
+  getEssays(),
+  getPoems(),
+  getAllSummaries(),
+]);
+
+const latest = all.slice(0, 5);
+const cards = [
+  {
+    href: '/notes/',
+    label: site.sections.notes.label,
+    description: site.sections.notes.description,
+    count: notes.length,
+  },
+  {
+    href: '/essays/',
+    label: site.sections.essays.label,
+    description: site.sections.essays.description,
+    count: essays.length,
+  },
+  {
+    href: '/poems/',
+    label: site.sections.poems.label,
+    description: site.sections.poems.description,
+    count: poems.length,
+  },
+];
+---
+
+<BaseLayout>
+  <section class="home-hero">
+    <p class="eyebrow">数理笔记 · 杂文 · 旧诗</p>
+    <h1 class="home-title">{site.title}</h1>
+    <p class="home-intro">{site.intro}</p>
+  </section>
+
+  <section class="section-index" aria-label="栏目">
+    {cards.map((card) => (
+      <a class="section-card" href={card.href}>
+        <span class="section-card__label">{card.label}</span>
+        <span class="section-card__description">{card.description}</span>
+        <span class="section-card__count">{card.count} 篇</span>
+      </a>
+    ))}
+  </section>
+
+  <section aria-labelledby="recent-heading">
+    <div class="section-heading">
+      <h2 id="recent-heading">近作</h2>
+      <a href="/archive/">全部归档</a>
+    </div>
+    <EntryList entries={latest} showSection emptyText="还没有文章。" />
+  </section>
+</BaseLayout>
